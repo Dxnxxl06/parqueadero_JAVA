@@ -4,10 +4,10 @@ import java.time.LocalDateTime;
 
 import com.daniel.enums.TipoVehiculo;
 
-import com.daniel.model.Vehiculos;
+public class Carro extends Vehiculos {
 
-public class Carro extends Vehiculos{
-    public Carro (String placa, LocalDateTime horaIngreso, TipoVehiculo tipoVehiculo) {
+    public Carro(String placa, String modelo, LocalDateTime horaIngreso) {
         super(placa, modelo, horaIngreso, TipoVehiculo.CAMIONETA);
     }
+
 }
