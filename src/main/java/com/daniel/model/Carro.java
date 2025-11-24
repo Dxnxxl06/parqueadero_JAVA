@@ -1,13 +1,12 @@
 package com.daniel.model;
-
 import java.time.LocalDateTime;
 
 import com.daniel.enums.TipoVehiculo;
 
-public class Carro extends Vehiculos {
+public class Carro extends Vehiculo {
 
     public Carro(String placa, String modelo, LocalDateTime horaIngreso) {
-        super(placa, modelo, horaIngreso, TipoVehiculo.CAMIONETA);
+        super(placa, modelo, horaIngreso, TipoVehiculo.SEDAN);
     }
 
 }

@@ -1,33 +1,44 @@
 package com.daniel.repository;
-import java.util.Set;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
-import com.daniel.model.Vehiculos;
+import com.daniel.model.Carro;
+import com.daniel.model.Vehiculo;
 
 public class ParqueaderoDatos {
-    
+
     private final Set<String> placas = new HashSet<>();
 
-    private final Map<String, Vehiculos> mapaPlacas = new HashMap<>();
+    private final Map<String, Vehiculo> mapaPlacas = new HashMap<>();
 
-    public void guardar(Vehiculos vehiculo){
+    public ParqueaderoDatos() {
+        placas.add("ABC123");
+        placas.add("ABC124");
+        placas.add("ABC125");
+        mapaPlacas.put("ABC123", new Carro("ABC123", "2023", LocalDateTime.now().minusDays(2)));
+        mapaPlacas.put("ABC124", new Carro("ABC124", "2024", LocalDateTime.now().minusDays(1)));
+        mapaPlacas.put("ABC125", new Carro("ABC125", "2025", LocalDateTime.now().minusMinutes(325)));
+    }
+
+    public void guardar(Vehiculo vehiculo) {
         placas.add(vehiculo.getPlaca());
         mapaPlacas.put(vehiculo.getPlaca(), vehiculo);
     }
 
-    public void registrarIngreso(String placa){
-        mapaPlacas.get(placa).registrarIngreso();
+    public void registrarIngreso(String placa) {
+        Vehiculo v = mapaPlacas.get(placa);
+        v.registrarIngreso();
     }
 
-    public boolean existePlaca(String placa){
+    public boolean existePlaca(String placa) {
         return placas.contains(placa);
     }
 
-    public Vehiculos buscar(String placa){
+    public Vehiculo buscar(String placa) {
         return mapaPlacas.get(placa);
     }
-
-
+    
 }

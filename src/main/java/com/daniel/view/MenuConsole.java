@@ -1,20 +1,24 @@
 package com.daniel.view;
+
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
 import com.daniel.model.Carro;
 import com.daniel.repository.ParqueaderoDatos;
 import com.daniel.service.GestorIngreso;
+import com.daniel.service.GestorSalida;
 
 public class MenuConsole {
     Scanner scan;
     GestorIngreso gIngreso;
+    GestorSalida gSalida;
     ParqueaderoDatos pDatos;
 
     public MenuConsole() {
         scan = new Scanner(System.in);
         gIngreso = new GestorIngreso();
         pDatos = new ParqueaderoDatos();
+        gSalida = new GestorSalida(gIngreso);
     }
 
     public void iniciar() {
@@ -62,8 +66,8 @@ public class MenuConsole {
             }
             // NO -> Registro
             else {
-                var model = leerTexto("Ingrese el modelo del vehiculo con la placa: " + placa);
-                Carro carrito = new Carro(placa, "x", LocalDateTime.now());
+                var modelo = leerTexto("Ingrese el modelo del Vehiculo con placa: "+placa);
+                Carro carrito = new Carro(placa, modelo, LocalDateTime.now());
                 pDatos.guardar(carrito);
 
                 System.out.println("Vehículo registrado exitosamente.");
@@ -76,7 +80,33 @@ public class MenuConsole {
     }
 
     private void opcionRegistrarSalida() {
+        System.out.println("--- NUEVA SALIDA ---");
+        String placa = leerTexto("Ingrese la Placa: ").toUpperCase();
+
+        if(gSalida.validarSalida(placa)) {
+            try {
+                var total = gSalida.calcularCosto(pDatos.buscar(placa));
+                int pago = leerEntero("El vehiculo o paga: $ "+total+"\n1.\tSI\n0.\tNO");
+                if(pago < 1) {
+                    System.out.println("Error: al procesar el pago del vehiculo con placas: "+ placa);
+                    return;
+                }
+
+                ///PAAGOOOOOOOOO
+                gSalida.procesarSalida(placa);
+                System.out.println("Gracias por utilizarnos como ella uso el sistema.\nVehiculo con placas:"
+                 + placa + " Saliendoooooooo.");
+
+
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        } 
+        else {
+            System.out.println("Error: La placa "+ placa + " NO esta dentro del Parqueadero.");
+        }
         
+
     }
 
     // Utilidades
